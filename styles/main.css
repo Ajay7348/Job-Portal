@@ -1,0 +1,126 @@
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root {
+  --bg:         #F5F4F0;
+  --fg:         #1A1A1A;
+  --accent:     #4A6FA5;
+  --muted:      #6B6B6B;
+  --border:     #E2E0DA;
+  --card-bg:    #FFFFFF;
+  --dark-band:  #1A1A1A;
+
+  --radius-sm:  8px;
+  --radius-md:  14px;
+
+  --sp-xs:  8px;
+  --sp-sm:  16px;
+  --sp-md:  32px;
+  --sp-lg:  64px;
+  --sp-xl:  96px;
+
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
+
+  --shadow-sm: 0 1px 4px rgba(0,0,0,.05);
+  --shadow-md: 0 4px 20px rgba(0,0,0,.08);
+
+  --ease: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============================================================
+   RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html  { scroll-behavior: smooth; }
+body  { font-family: var(--font); background: var(--bg); color: var(--fg);
+        line-height: 1.65; -webkit-font-smoothing: antialiased; }
+a     { text-decoration: none; color: inherit; }
+ul    { list-style: none; }
+
+/* ============================================================
+   LAYOUT
+   ============================================================ */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 var(--sp-md);
+}
+
+.section       { padding: var(--sp-xl) 0; }
+.section--alt  { background: var(--card-bg); }
+.section--dark { background: var(--dark-band); color: #fff; }
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.label {
+  display: inline-block;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 100px; padding: 4px 14px;
+}
+.label--light { color: #fff; border-color: rgba(255,255,255,.35); }
+
+.headline {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700; letter-spacing: -0.025em; line-height: 1.15;
+}
+.headline em { font-style: normal; color: var(--accent); }
+
+.subheadline {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 600; letter-spacing: -0.015em; line-height: 1.3;
+}
+.subheadline em { font-style: normal; color: var(--accent); }
+
+.muted { color: var(--muted); font-size: .95rem; line-height: 1.75; }
+.eyebrow {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 26px; border-radius: 100px;
+  font-size: .875rem; font-weight: 600; cursor: pointer;
+  border: none; transition: var(--ease); white-space: nowrap;
+}
+.btn--primary  { background: var(--fg); color: #fff; }
+.btn--primary:hover  { background: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn--outline  { background: transparent; color: var(--fg); border: 1.5px solid var(--border); }
+.btn--outline:hover  { border-color: var(--fg); transform: translateY(-1px); }
+
+/* ============================================================
+   CARD
+   ============================================================ */
+.card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius-md); padding: var(--sp-md);
+  transition: var(--ease);
+}
+.card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); }
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+.fade-up {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.fade-up.d1 { transition-delay: .1s; }
+.fade-up.d2 { transition-delay: .2s; }
+.fade-up.d3 { transition-delay: .3s; }
+.fade-up.d4 { transition-delay: .4s; }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .section { padding: var(--sp-lg) 0; }
+}
